@@ -26,7 +26,7 @@ def get_mocked_nvidia_smi() -> Callable[[str | list[str]], bytes]:
     def mocked_nvidia_smi(args: str | list[str]) -> bytes:
         if "-L" in args:
             return b"""\
-GPU 0: NVIDIA GeForce Mako (UUID: GPU-cae6066b-8667-ce45-a986-d93f33d8573f)
+GPU 0: NVIDIA GeForce Makora (UUID: GPU-cae6066b-8667-ce45-a986-d93f33d8573f)
 """
 
         return b"""\
