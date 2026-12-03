@@ -8,11 +8,11 @@ def test_default_is_mock() -> None:
     assert isinstance(G.default_impl, GenuineImplementation)
 
     G._default_impl = None
-    os.environ["MAKO_MOCK_GPU"] = "1"
+    os.environ["MAKORA_MOCK_GPU"] = "1"
     try:
         assert isinstance(G.default_impl, MockImplementation)
     finally:
-        del os.environ["MAKO_MOCK_GPU"]
+        del os.environ["MAKORA_MOCK_GPU"]
 
 
 def test_default_impl() -> None:

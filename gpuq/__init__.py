@@ -16,7 +16,7 @@ def _get_default_impl() -> Implementation:
     if _default_impl is not None:
         return _default_impl
 
-    _impl_name = os.environ.get("MAKO_MOCK_GPU", "").strip().lower()
+    _impl_name = os.environ.get("MAKORA_MOCK_GPU", "").strip().lower()
     if not _impl_name or _impl_name in ["0", "false", "no", "none"]:
         _default_impl = genuine()
     else:
@@ -275,8 +275,8 @@ def hasamd(impl: Implementation | None = None) -> bool:
 
 
 def mock(
-    cuda_count: int | None | default = default(1, "MAKO_MOCK_GPU_CUDA", int_or_none),
-    hip_count: int | None | default = default(None, "MAKO_MOCK_GPU_HIP", int_or_none),
+    cuda_count: int | None | default = default(1, "MAKORA_MOCK_GPU_CUDA", int_or_none),
+    hip_count: int | None | default = default(None, "MAKORA_MOCK_GPU_HIP", int_or_none),
     cuda_visible: list[int] | None | default = default(
         None, "CUDA_VISIBLE_DEVICES", int_list
     ),
@@ -284,7 +284,7 @@ def mock(
         None, "HIP_VISIBLE_DEVICES", int_list
     ),
     name: str | list[str] | default = default(
-        "{} Mock Device", "MAKO_MOCK_GPU_NAME", str
+        "{} Mock Device", "MAKORA_MOCK_GPU_NAME", str
     ),
     major: int = 1,
     minor: int = 2,
