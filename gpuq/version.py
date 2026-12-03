@@ -1,6 +1,6 @@
 from typing import Any
 
-version: str = "1.5.6"
+version: str = "1.6.0"
 repo: str = "unknown"
 commit: str = "unknown"
 has_repo: bool = False
